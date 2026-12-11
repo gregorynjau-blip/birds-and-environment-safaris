@@ -962,3 +962,91 @@ img{
     font-size:16px;
   }
 }
+
+
+/* ===== Refined experience: accessibility, consistency and mobile polish ===== */
+:root{
+  --focus-ring:0 0 0 3px rgba(212,179,106,.55);
+}
+:where(a,button,input,select,textarea):focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.site-header{
+  background:rgba(23,51,31,.96);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.site-nav a{
+  transition:color .2s ease,background .2s ease,transform .2s ease;
+}
+.site-nav a:hover{
+  transform:translateY(-1px);
+}
+.btn,.main-btn{
+  min-height:46px;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.btn:hover,.main-btn:hover{
+  box-shadow:0 8px 20px rgba(20,40,25,.16);
+}
+.feature-card,.tour-card,.gallery-card,.contact-box{
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.feature-card:hover,.tour-card:hover,.gallery-card:hover,.contact-box:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+  border-color:#c9b98f;
+}
+.gallery-card{
+  overflow:hidden;
+}
+.gallery-card img{
+  transition:transform .45s ease;
+}
+.gallery-card:hover img{
+  transform:scale(1.035);
+}
+.booking-form{
+  width:min(100%,760px);
+  margin:28px auto 0;
+}
+.booking-form button,.booking-form .btn{
+  min-height:48px;
+}
+.chat-float{
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.chat-float:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 24px rgba(0,0,0,.25);
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+@media(max-width:900px){
+  .site-nav{
+    max-height:calc(100vh - 82px);
+    overflow-y:auto;
+    box-shadow:0 14px 22px rgba(0,0,0,.16);
+  }
+}
+@media(max-width:600px){
+  .hero h1{
+    font-size:clamp(2.45rem,12vw,3.2rem);
+  }
+  .hero-actions .btn{
+    width:100%;
+  }
+  .chat-float{
+    right:12px;
+    bottom:12px;
+    padding:12px 15px;
+  }
+}
