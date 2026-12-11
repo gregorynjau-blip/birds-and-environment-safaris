@@ -29,10 +29,7 @@
     <div class="translate-box"><label for="languageSelect">Language:</label><select id="languageSelect" aria-label="Choose language">
       <option value="en">English</option><option value="es">Español</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="nl">Nederlands</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="sv">Svenska</option>
     </select><div id="google_translate_element" aria-hidden="true"></div></div>
-    <div class="activity-box" aria-live="polite">
-      <span class="activity-pill">👁 Visitors today: <strong id="visitorsToday">—</strong></span>
-      <span class="activity-pill"><span class="online-dot"></span> Guests online: <strong id="guestsOnline">—</strong></span>
-    </div>
+    
   </div>
 </div>
 <script>
@@ -55,23 +52,14 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
   });
 })();
 </script>
-<script>
-(function(){
-  const today=document.getElementById('visitorsToday'), online=document.getElementById('guestsOnline');
-  if(!today||!online)return;
-  fetch('https://icount.kr/api.php?id=birdsandenvironmentsafaris.com&format=json',{cache:'no-store'})
-    .then(r=>r.ok?r.json():Promise.reject())
-    .then(d=>{today.textContent=(d.today&&d.today.uv!=null)?d.today.uv:'—';online.textContent=(d.realtime!=null)?d.realtime:'—';})
-    .catch(()=>{today.textContent='—';online.textContent='—';});
-})();
-</script>
+
 <main><section class="page-hero"><div class="inner"><div class="eyebrow">Birds &amp; Environment Safaris</div><h1>Frequently Asked Questions</h1><p>Answers to common questions about planning a Tanzania safari.</p></div></section><section class="section"><div class="container grid grid-2"><div class="card"><h3>How do I book?</h3><p>Send your dates, number of travelers, preferred destination and interests through the booking page, WhatsApp or email. We will discuss the route, accommodation style and itinerary before confirming the trip.</p></div><div class="card"><h3>Can my safari be customized?</h3><p>Yes. Our Southern Tanzania safaris are tailor-made. We can adjust the number of days, destinations, activities, accommodation level, pace and focus on wildlife, birdwatching, photography or culture.</p></div><div class="card"><h3>When is the best time to visit Tanzania?</h3><p>June to October is generally a strong period for dry-season wildlife viewing. November to May brings greener landscapes and can be excellent for birdwatching, while rainfall varies by region and season. We recommend choosing dates around the experience you want most.</p></div><div class="card"><h3>What are Tanzania's seasons and weather like?</h3><p>The dry months are usually warm and easier for game viewing, while the wetter months bring greener scenery and seasonal bird activity. Short rains commonly occur around November–December and longer rains around March–May, although conditions vary.</p></div><div class="card"><h3>Do I need a visa?</h3><p>Most international visitors need a visa. Requirements depend on nationality, so check the current Tanzanian immigration guidance or your nearest Tanzanian mission before travel. Make sure your passport meets the required validity conditions.</p></div><div class="card"><h3>Do I need a yellow fever certificate?</h3><p>A yellow fever vaccination certificate may be required if you arrive from, or have recently transited through, a country where yellow fever is a risk. Check the current entry requirements for your route and carry your certificate if required.</p></div><div class="card"><h3>What travel insurance should I have?</h3><p>Comprehensive travel insurance is strongly recommended, including medical care, emergency evacuation and trip cancellation/interruption. Make sure your policy covers the activities you plan to do.</p></div><div class="card"><h3>What should I bring on safari?</h3><p>Bring light, comfortable clothing, a warm layer for early mornings, closed shoes, sun protection, insect repellent, personal medication, a reusable water bottle, binoculars and a camera. Neutral outdoor colors are useful for wildlife viewing.</p></div><div class="card"><h3>What currency and languages are used?</h3><p>The Tanzanian Shilling is the local currency, while US dollars are widely used in tourism. Swahili is the national language and English is widely spoken in tourism and business settings.</p></div><div class="card"><h3>What time zone is Tanzania in?</h3><p>Tanzania uses East Africa Time (EAT), UTC+3, throughout the year and does not observe daylight saving time.</p></div><div class="card"><h3>How are payments handled?</h3><p>Your booking confirmation will state the payment schedule and accepted method. The booking conditions page explains the deposit, balance and cancellation framework used for confirmed bookings.</p></div><div class="card"><h3>Do you offer birdwatching?</h3><p>Yes. Birdwatching is one of our key interests. We can plan dedicated birding trips around wetlands, rivers, woodland and forest habitats in Southern Tanzania, with the route shaped around your target species and season.</p></div><div class="card"><h3>Can families travel?</h3><p>Yes, many Tanzania experiences can work well for families. Tell us the ages of the travelers so we can recommend suitable activities, driving times and accommodation.</p></div><div class="card"><h3>How do I contact you while planning?</h3><p>Use the online Chat with Us button, WhatsApp +255 716 108 475 or birdsandenvironment@outlook.com. We can discuss your trip before you commit to a specific itinerary.</p></div></div></section><section class="footer-cta"><div class="container cta"><h2>Ready to plan?</h2><p>Let's turn your interests into a practical Tanzania itinerary.</p><a class="btn btn-light" href="booking.html">Book Now</a></div></section></main><footer class="site-footer"><div class="container grid grid-3"><div><h3>Birds &amp; Environment Safaris</h3><p>Explore • Respect • Conserve</p><p>Southern Tanzania wildlife and birdwatching journeys.</p></div><div><h3>Explore</h3><p><a href="tours.html">Tours</a><br><a href="gallery.html">Gallery</a><br><a href="travel-guide.html">Travel Guide</a><br><a href="faq.html">FAQ</a><br><a href="booking-conditions.html">Booking Conditions</a><br><a href="reviews.html">Review Us</a></p></div><div><h3>Contact</h3><p><a href="https://wa.me/255716108475">WhatsApp</a><br><a href="mailto:birdsandenvironment@outlook.com">Email</a><br>Dar es Salaam, Tanzania</p></div></div><div class="footer-social">
   <h3>Follow Us</h3>
   <a href="https://www.facebook.com/BirdsAndEnvironment/" target="_blank" rel="noopener">Facebook</a>
   <a href="https://www.instagram.com/birdsandenvironment/" target="_blank" rel="noopener">Instagram</a>
   <a href="https://x.com/birdsandenviro2" target="_blank" rel="noopener">X (Twitter)</a>
 </div>
-</footer><script src="js/script.js"></script><script src="https://icount.kr/c.js?id=birdsandenvironmentsafaris.com"></script>
+</footer><script src="js/script.js"></script>
 <a class="chat-float" href="https://wa.me/255716108475?text=Hello%20Birds%20and%20Environment%20Safaris%2C%20I%20would%20like%20to%20ask%20about%20a%20safari." target="_blank" rel="noopener" aria-label="Chat with Birds and Environment Safaris on WhatsApp">💬 Chat with Us</a>
 
 </body></html>
