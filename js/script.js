@@ -19,6 +19,9 @@
       wrap.insertBefore(toggle, nav);
     }
 
+    /* Remove legacy inline toggles so the accessible handler below is the only one. */
+    toggle.removeAttribute('onclick');
+
     function setOpen(open) {
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
