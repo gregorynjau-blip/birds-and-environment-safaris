@@ -208,6 +208,7 @@ async function sendBooking(event){
   const data=new FormData(form);
   if(method==='email'){
     data.append('_subject','Safari Booking Request - '+form.querySelector('#destination').value);
+    data.append('_replyto',email);
     if(submitter) submitter.disabled=true;
     status.textContent='Sending your booking enquiry…';
     status.style.color='#23402d';
