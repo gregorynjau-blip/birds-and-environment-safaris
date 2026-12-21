@@ -23,6 +23,23 @@
 .chat-float{position:fixed;right:18px;bottom:18px;z-index:1000;background:#1f7a45;color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.22)}
 .chat-float:hover{transform:translateY(-1px)}
 </style>
+<style>
+/* Safari gift card: visible, responsive actions and working web-form submission */
+.gift-card-section{padding:60px 0;background:#f5efe3}
+.gift-card-inner{max-width:1100px;margin:auto;padding:34px;border:1px solid #d2bd83;border-radius:18px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:30px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.gift-card-copy{min-width:0}
+.gift-card-form{display:grid;gap:9px;min-width:0}
+.gift-card-form label{font-weight:700;color:#23402d}
+.gift-card-form input,.gift-card-form textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c9c2b4;border-radius:7px;font:inherit;background:#fff;color:#233}
+.gift-card-form input:focus,.gift-card-form textarea:focus{outline:2px solid #b58e32;outline-offset:1px}
+.gift-card-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.gift-card-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 16px;text-align:center;text-decoration:none;font-weight:700;cursor:pointer;flex:1 1 190px;box-sizing:border-box}
+.gift-card-form .gift-email-button{background:#234b35!important;color:#fff!important;border:2px solid #234b35!important}
+.gift-card-form .gift-whatsapp-button{background:#198754!important;color:#fff!important;border:2px solid #198754!important}
+.gift-card-form button:disabled{opacity:.65;cursor:wait}
+.gift-card-status{min-height:1.3em;margin:4px 0 0;font-weight:600}
+@media(max-width:760px){.gift-card-inner{grid-template-columns:1fr;padding:22px}.gift-card-actions{flex-direction:column}.gift-card-actions .btn{width:100%;flex-basis:auto}}
+</style>
 </head>
 
 <body>
@@ -1267,18 +1284,29 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 <!-- ================================================= -->
 <!-- SAFARI GIFT CARD -->
 <!-- ================================================= -->
-<section class="gift-card-section">
+<section class="gift-card-section" id="safari-gift-card">
   <div class="container">
     <div class="gift-card-inner">
-      <div>
+      <div class="gift-card-copy">
         <p class="eyebrow dark">Give the Gift of Adventure</p>
         <h2>Safari Gift Card</h2>
-        <p>Surprise someone with a Tanzania safari, birdwatching trip or tailor-made experience. Choose the amount and we will prepare a personalised gift voucher.</p>
+        <p>Surprise someone with a Tanzania safari, birdwatching trip or tailor-made experience. Tell us the amount and we will prepare a personalised gift voucher.</p>
       </div>
-      <div class="gift-card-actions">
-        <a class="btn btn-primary" href="mailto:birdsandenvironment@outlook.com?subject=Safari%20Gift%20Card%20Enquiry">Request by Email</a>
-        <a class="btn btn-outline" href="https://wa.me/255716108475?text=Hello%20Birds%20and%20Environment%20Safaris%2C%20I%20would%20like%20to%20purchase%20a%20Safari%20Gift%20Card." target="_blank" rel="noopener">Request via WhatsApp</a>
-      </div>
+      <form class="gift-card-form" id="giftCardForm">
+        <label for="giftName">Your name</label>
+        <input id="giftName" name="name" type="text" autocomplete="name" required>
+        <label for="giftEmail">Your email address</label>
+        <input id="giftEmail" name="email" type="email" autocomplete="email" required>
+        <label for="giftAmount">Gift amount / budget</label>
+        <input id="giftAmount" name="gift_amount" type="text" placeholder="e.g. USD 200 or TZS 500,000" required>
+        <label for="giftMessage">Gift details (optional)</label>
+        <textarea id="giftMessage" name="message" rows="3" placeholder="Recipient's name, preferred experience or any special message"></textarea>
+        <div class="gift-card-actions">
+          <button class="btn btn-primary gift-email-button" type="submit">Request by Email</button>
+          <a class="btn gift-whatsapp-button" href="https://wa.me/255716108475?text=Hello%20Birds%20and%20Environment%20Safaris%2C%20I%20would%20like%20to%20purchase%20a%20Safari%20Gift%20Card.%20Please%20share%20the%20available%20options." target="_blank" rel="noopener">Request via WhatsApp</a>
+        </div>
+        <p id="giftCardStatus" class="gift-card-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -1578,6 +1606,43 @@ async function sendItineraryBooking(event, form){
 
 <a class="chat-float" href="https://wa.me/255716108475?text=Hello%20Birds%20and%20Environment%20Safaris%2C%20I%20would%20like%20to%20ask%20about%20a%20safari." target="_blank" rel="noopener" aria-label="Chat with Birds and Environment Safaris on WhatsApp">💬 Chat with Us</a>
 
+<script>
+(function(){
+  const form=document.getElementById('giftCardForm');
+  if(!form)return;
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    const status=document.getElementById('giftCardStatus');
+    const button=form.querySelector('button[type="submit"]');
+    const data=new FormData(form);
+    data.append('_subject','Safari Gift Card Enquiry');
+    data.append('_replyto',String(data.get('email')||'').trim());
+    button.disabled=true;
+    status.textContent='Sending your gift card request…';
+    status.style.color='#23402d';
+    try{
+      const response=await fetch('https://formspree.io/f/xkjwpdql',{
+        method:'POST',
+        body:data,
+        headers:{'Accept':'application/json'}
+      });
+      if(!response.ok){
+        let detail='';
+        try{const result=await response.json();detail=result.errors?result.errors.map(item=>item.message).join(' '):'';}catch(error){}
+        throw new Error(detail||'The enquiry service did not accept the request.');
+      }
+      status.textContent='Thank you. Your gift card request has been submitted. We will contact you by email.';
+      status.style.color='#176b3b';
+      form.reset();
+    }catch(error){
+      status.textContent='We could not submit the request. Please use WhatsApp +255 716 108 475 or email birdsandenvironment@outlook.com directly. '+(error.message||'');
+      status.style.color='#9a3d2d';
+    }finally{
+      button.disabled=false;
+    }
+  });
+})();
+</script>
 <script src="js/script.js" defer></script>
 </body>
 </html>
