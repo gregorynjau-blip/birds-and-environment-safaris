@@ -12,6 +12,12 @@
 <style>
 .tour-image-split{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;border-radius:12px}
 .tour-image-split img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+/* Consistent, clean presentation for tour photography */
+.feature-card > img.tour-image:not([src*="saadani"]){width:100%;height:250px;min-height:250px;object-fit:cover;display:block;border-radius:12px 12px 0 0}
+.tour-image-split{height:250px;grid-template-columns:1fr 1fr}
+.tour-image-split img{min-height:250px;height:250px}
+@media(max-width:700px){.feature-card > img.tour-image:not([src*="saadani"]){height:210px;min-height:210px}.tour-image-split{height:210px}.tour-image-split img{height:210px;min-height:210px}}
+
 @media(max-width:700px){.tour-image-split img{min-height:190px}}
 </style><style>
 .chat-float{position:fixed;right:18px;bottom:18px;z-index:1000;background:#1f7a45;color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.22)}
@@ -524,7 +530,10 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 
       <article class="feature-card">
 
-        <img class="tour-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/TZ_Selous_Water_Safari.JPG/1280px-TZ_Selous_Water_Safari.JPG" alt="A boat carrying visitors on the Rufiji River in the Selous Nyerere ecosystem, Tanzania" loading="lazy" decoding="async">
+        <div class="tour-image-split" aria-label="Ruaha and Nyerere safari destinations">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ruaha_elephants.jpg?width=1400" alt="Elephants in the open wilderness of Ruaha National Park, Tanzania" loading="lazy" decoding="async">
+          <img src="https://www.nyererenationalpark.net/images/boat-safari-nyerere.jpg" alt="Boat safari on the Rufiji River in Nyerere National Park, Tanzania" loading="lazy" decoding="async">
+        </div>
 
         <span class="feature-icon">🌍</span>
 
@@ -574,7 +583,7 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 
       <article class="feature-card">
 
-        <img class="tour-image" src="images/southern-tanzania-birdwatching-feature.png" alt="Four African birds in wetland and woodland habitats: African fish eagle, lilac-breasted roller, white stork and weaver bird" loading="lazy" decoding="async">
+        <img class="tour-image" src="https://cdn.pixabay.com/photo/2014/03/11/18/53/roller-coracias-caudatus-285480_1280.jpg" alt="Colourful lilac-breasted roller perched on a branch in the African savannah" loading="lazy" decoding="async">
 
         <span class="feature-icon">🐦</span>
 
