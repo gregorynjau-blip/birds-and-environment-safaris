@@ -62,8 +62,6 @@ The following four Tours page images were replaced with destination-matched phot
   Source: https://commons.wikimedia.org/wiki/File:Leones_(Panthera_leo),_parque_nacional_Serengueti,_Tanzania,_2024-05-26,_DD_48.jpg
   License: https://creativecommons.org/licenses/by-sa/4.0/
 
-- Ngorongoro Crater: “Ngorongoro crater landscape.jpg” — Pavel.shyshkouski, CC BY-SA 4.0.
-  Source: https://commons.wikimedia.org/wiki/File:Ngorongoro_crater_landscape.jpg
   License: https://creativecommons.org/licenses/by-sa/4.0/
 
 - Lake Manyara National Park: “Lakeshore and wildlife, Lake Manyara National Park (2015).jpg” — John Mackenzie Burke, CC BY-SA 4.0.
