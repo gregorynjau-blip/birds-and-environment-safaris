@@ -1232,3 +1232,16 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Featured Mikumi and Nyerere safari cards */
+.featured-safaris{padding-block:76px}
+.featured-safaris-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:34px}
+.featured-safari-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(30,45,32,.09)}
+.featured-safari-card>img{display:block;width:100%;height:320px;object-fit:cover}
+.featured-safari-copy{padding:26px}
+.featured-safari-copy h3{margin:6px 0 12px;color:var(--green-dark)}
+.featured-safari-copy p:not(.eyebrow){line-height:1.7;margin-bottom:22px}
+.featured-safaris-cta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:36px;text-align:center}
+.featured-safaris-cta p{font-weight:750;color:var(--green-dark);margin:0}
+@media(max-width:700px){.featured-safaris-grid{grid-template-columns:1fr}.featured-safari-card>img{height:250px}.featured-safari-copy{padding:22px}.featured-safaris-cta{flex-direction:column}}
