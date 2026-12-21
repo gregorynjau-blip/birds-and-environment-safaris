@@ -64,7 +64,7 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 <main>
 <section class="page-hero"><div class="inner"><div class="eyebrow">Contact</div><h1>Let's Plan Your Adventure</h1><p>Tell us where you want to go, what you want to see and when you would like to travel.</p></div></section>
 <section class="section"><div class="container grid grid-2"><div><div class="eyebrow">Get In Touch</div><h2 class="section-title">We're ready to help.</h2><div class="card"><h3>WhatsApp</h3><p>+255 716 108 475</p><a class="btn btn-primary" href="https://wa.me/255716108475" target="_blank" rel="noopener">Chat on WhatsApp</a></div><div class="card" style="margin-top:18px"><h3>Email</h3><p>birdsandenvironment@outlook.com</p><a class="btn btn-earth" href="mailto:birdsandenvironment@outlook.com">Send Email</a></div><div class="card" style="margin-top:18px"><h3>Location</h3><p>Tabata, Chang’ombe, Dar es Salaam, Tanzania</p></div></div>
-<form class="card" action="https://formspree.io/f/xkjwpdql" method="POST"><h3>Send an inquiry</h3><input type="hidden" name="_subject" value="Website Contact Enquiry - Birds and Environment Safaris"><div class="form-grid"><label class="form-field"><span>Name</span><input name="name" required></label><label class="form-field"><span>Email</span><input type="email" name="email" required></label><label class="form-field"><span>Phone / WhatsApp</span><input name="phone"></label><label class="form-field"><span>Travel date</span><input type="date" name="travel_date"></label><label class="form-field full"><span>Message</span><textarea name="message" placeholder="Tell us about your safari"></textarea></label><div class="form-field full"><button class="btn btn-primary" type="submit">Send Inquiry</button></div></div></form></div></section>
+<form class="card" id="contactInquiryForm" action="https://formspree.io/f/xkjwpdql" method="POST"><h3>Send an inquiry</h3><input type="hidden" name="_subject" value="Website Contact Enquiry - Birds and Environment Safaris"><div class="form-grid"><p id="contactFormStatus" class="form-field full" role="status" aria-live="polite"></p><label class="form-field"><span>Name</span><input name="name" required></label><label class="form-field"><span>Email</span><input type="email" name="email" required></label><label class="form-field"><span>Phone / WhatsApp</span><input name="phone"></label><label class="form-field"><span>Travel date</span><input type="date" name="travel_date"></label><label class="form-field full"><span>Message</span><textarea name="message" placeholder="Tell us about your safari"></textarea></label><div class="form-field full"><button class="btn btn-primary" type="submit">Send Inquiry</button></div></div></form></div></section>
 <section class="footer-cta"><div class="container cta"><h2>Prefer WhatsApp?</h2><p>Send your dates and interests directly and we'll help you shape the next step.</p><a class="btn btn-light" href="https://wa.me/255716108475" target="_blank" rel="noopener">WhatsApp Us</a></div></section>
 </main>
 <footer class="site-footer"><div class="container grid grid-3"><div><h3>Birds &amp; Environment Safaris</h3><p>Explore • Respect • Conserve</p><p>Southern Tanzania wildlife and birdwatching journeys.</p></div><div><h3>Explore</h3><p><a href="tours.html">Tours</a><br><a href="gallery.html">Gallery</a><br><a href="travel-guide.html">Travel Guide</a><br><a href="faq.html">FAQ</a><br><a href="booking-conditions.html">Booking Conditions</a><br><a href="reviews.html">Review Us</a></p></div><div><h3>Contact</h3><p><a href="https://wa.me/255716108475">WhatsApp</a><br><a href="mailto:birdsandenvironment@outlook.com">Email</a><br>Dar es Salaam, Tanzania</p></div></div><div class="footer-social">
@@ -74,6 +74,29 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
   <a href="https://x.com/birdsandenviro2" target="_blank" rel="noopener">X (Twitter)</a>
 </div>
 </footer>
+<script>
+(function(){
+  var form=document.getElementById('contactInquiryForm');
+  if(!form)return;
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var status=document.getElementById('contactFormStatus');
+    var button=form.querySelector('button[type="submit"]');
+    button.disabled=true; button.textContent='Sending…';
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(response){
+        if(!response.ok)throw new Error('Submission was not accepted');
+        status.textContent='Thank you. Your enquiry has been submitted. We will reply to the email address you provided.';
+        status.style.color='#176b3b'; form.reset();
+      })
+      .catch(function(){
+        status.textContent='We could not confirm your submission. Please email birdsandenvironment@outlook.com or WhatsApp +255 716 108 475 directly.';
+        status.style.color='#9a3d2d';
+      })
+      .finally(function(){button.disabled=false;button.textContent='Send Inquiry';});
+  });
+})();
+</script>
 <script src="js/script.js"></script>
 
 <a class="chat-float" href="https://wa.me/255716108475?text=Hello%20Birds%20and%20Environment%20Safaris%2C%20I%20would%20like%20to%20ask%20about%20a%20safari." target="_blank" rel="noopener" aria-label="Chat with Birds and Environment Safaris on WhatsApp">💬 Chat with Us</a>
