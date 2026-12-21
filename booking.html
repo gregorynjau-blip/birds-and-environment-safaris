@@ -97,7 +97,8 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 <p><a href="booking-conditions.html" style="font-weight:700;">Read our Booking Conditions before confirming.</a></p>
 </div>
 
-<form class="main-booking-form" onsubmit="sendBooking(event)">
+<form class="main-booking-form" id="mainBookingForm" onsubmit="sendBooking(event)">
+  <p id="bookingStatus" class="form-note" role="status" aria-live="polite"></p>
   <label for="name">Full name</label>
   <input id="name" name="name" required>
 
@@ -241,8 +242,18 @@ function sendBooking(event){
       form.appendChild(input);
     });
 
-    document.body.appendChild(form);
-    form.submit();
+    const data = new FormData(form);
+    fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function(response){
+        if(!response.ok) throw new Error('The enquiry service did not accept the request.');
+        const status = document.getElementById('bookingStatus');
+        status.textContent = 'Thank you. Your booking enquiry has been submitted. We will reply using the email address you provided.';
+        status.style.color = '#176b3b';
+        source.reset();
+      })
+      .catch(function(){
+        alert('We could not confirm your email submission. Please contact us directly at birdsandenvironment@outlook.com or WhatsApp +255 716 108 475.');
+      });
     return;
   }
 
